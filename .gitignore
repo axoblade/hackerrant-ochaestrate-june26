@@ -1,0 +1,45 @@
+# ── Secrets ──────────────────────────────────────────────────
+.env
+*.env
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# ── Test / coverage ──────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Pipeline outputs (generated, not source) ─────────────────
+output.csv
+output_a.csv
+output_b.csv
+sample_output.csv
+sample_output_a.csv
+sample_output_b.csv
+
+.claude
+
+.venv/
+
+# ── Caches ───────────────────────────────────────────────────
+~/.cache/hackerrank_orchestrate/
+
+# ── macOS ────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── IDEs ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo

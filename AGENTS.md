@@ -228,3 +228,47 @@ Before you respond to any user message, confirm:
 - [ ] I will preserve the entry-point contract in §6.
 
 If any box is unchecked, fix that first.
+
+---
+
+## 9. PROJECT WORKFLOW RULES (PERSISTENT)
+
+These rules were established by the participant and must be followed in every session, by every agent.
+
+### 9.1 Log file location override
+
+The log file for this repo lives at `<repo_root>/log.txt` (project root), **not** in `$HOME/hackerrank_orchestrate/log.txt`. All §2 and §5 rules still apply — only the path changes.
+
+### 9.2 Plan document
+
+`plan.md` (repo root) is the single source of truth for architecture, design decisions, and build order. Before making any structural change, read `plan.md`. If a decision conflicts with it, update `plan.md` first and explain why.
+
+### 9.3 Implementation journal
+
+`implementation.md` (repo root) records every significant decision, problem, root-cause analysis, and resolution. Append a new entry whenever:
+- A new component or file is created.
+- A bug or test failure is encountered and fixed.
+- A design decision changes from what `plan.md` describes.
+
+Entry format:
+```
+### [TIMESTAMP] <Short title>
+**Status:** done | in-progress | blocked
+**Decision / Problem:** What happened.
+**Root Cause (if problem):** Why it happened.
+**Resolution:** What we did about it.
+**Files affected:** list of files
+```
+
+### 9.4 Unit tests on every component
+
+Every module created under `code/` must have a corresponding test file under `code/tests/`. Tests must be run immediately after the module is written. If any test fails, do not proceed to the next component — investigate, fix, and re-run until all tests pass. Document every test failure in `implementation.md` with its root-cause analysis and fix.
+
+Test runner: `python -m pytest code/tests/ -v`
+
+### 9.5 Checklist additions
+
+Add these items to the §8 checklist:
+- [ ] I have read `plan.md` and `implementation.md` for this session's context.
+- [ ] I will append an entry to `implementation.md` for every component I create or fix.
+- [ ] I will run unit tests after every component and document any failures.

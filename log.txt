@@ -1,0 +1,310 @@
+## [2026-06-20T03:09:16+05:30] ONBOARDING COMPLETE
+
+AGREEMENT RECORDED: /Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+Agent: claude-sonnet-4-6
+Language: py
+System Time: 2026-06-20T03:09:16+05:30
+Time Remaining: 7h 51m
+
+
+## [2026-06-20T03:30 IST] Implementation scaffold — plan, docs, code, tests
+
+User Prompt (verbatim, secrets redacted):
+great, create the plan.md to elaborate what we are doing and why.
+Generate the implementation.md to document our journey, for problems, always document the root-cause analysis and how we solved it. You must run unit tests on every component created. Update the AGENTS.md to have these instructions so that they always persist in what you do.
+Proceed
+
+Agent Response Summary:
+Created plan.md (architecture, design rationale, cost estimates, build order). Created implementation.md (journey journal with RCA format). Updated AGENTS.md §9 with persistent rules: log in project root, read plan.md/implementation.md each session, unit-test every component and document failures in implementation.md. Built six code modules: schema.py (tool definition + validator), prompts.py (system prompt + message builder), utils.py (image loading, CSV helpers, retry), pipeline.py (async pipeline with semaphore concurrency), main.py (CLI entry point), evaluation/main.py (eval script with per-field accuracy). Wrote 67 unit tests across test_schema.py, test_prompts.py, test_utils.py, test_pipeline.py. One failure found and fixed (test_guess_unknown_defaults_to_jpeg used .bmp which mimetypes recognizes; switched to .xyz). All 67 tests now pass.
+
+Actions:
+* plan.md created
+* implementation.md created
+* AGENTS.md updated (§9 added)
+* code/schema.py created
+* code/prompts.py created
+* code/utils.py created
+* code/pipeline.py created
+* code/main.py created
+* code/evaluation/main.py created
+* code/tests/__init__.py created
+* code/tests/test_schema.py created (25 tests)
+* code/tests/test_utils.py created (15 tests)
+* code/tests/test_prompts.py created (16 tests)
+* code/tests/test_pipeline.py created (11 tests)
+* pip install anthropic pytest (python3.12 --break-system-packages)
+* pytest run: 67 passed
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T04:10 IST] instructions.md, assessment, challenge analysis, bug fixes
+
+User Prompt (verbatim, secrets redacted):
+add the instructions.md with clear instructions to run the project. it must be ellaborative and also include common issues and how to trouble shoot them.
+Assess our solution against each aspect of the problem_statement.md and also check the README.md for expected behaviour and how we align with it.
+Determine the challenges with our implementation and how we must address them with justification and append it into implementation.md
+
+Agent Response Summary:
+Created instructions.md with full setup, run, eval, test, and submission guide plus 10 troubleshooting scenarios. Assessed solution against all problem_statement.md and README.md requirements, finding 4 open items: evaluation_report.md (post-run), strategy comparison (README requires ≥2), and the log path override. Fixed 4 bugs found during assessment: MAX_TOKENS 1024→2048 (truncation risk), tool_choice "any"→explicit "record_verdict" (safer forcing), fragile order-restoration using key lookup replaced by index-based sort, multi-part claim ambiguity addressed via Rule 8 in system prompt. Added requirements.txt and .env.example (missing submission artifacts). All challenges with root-cause analysis appended to implementation.md. 67 unit tests still pass after all fixes.
+
+Actions:
+* instructions.md created
+* code/pipeline.py: MAX_TOKENS 1024→2048, tool_choice fixed, order restoration refactored
+* code/prompts.py: Rule 8 (multi-part claim guidance) added
+* code/requirements.txt created
+* code/.env.example created
+* implementation.md: assessment table + 9 challenge entries appended
+* pytest run: 67 passed
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:00:00+05:30] Strategy B 3-model redesign + 125 tests passing
+
+User Prompt (verbatim, secrets redacted):
+[Session resumed after context compaction. Continuing from: create plan.md, implementation.md, run unit tests, update AGENTS.md with persistence instructions, proceed.]
+
+Agent Response Summary:
+Detected that plan.md had been partially updated (Strategy B header changed to 3-model design) but all detail sections (Architecture, File Layout, Prompt Design, Cost, Adversarial) still referenced the old 2-model (Gemini+DeepSeek) design. Updated all sections for consistency. Rewrote prompts_b.py with build_gemini_verdict_prompt (returns structured JSON verdict, not free text), updated DEEPSEEK_JUDGE_SYSTEM to arbitration role, and updated build_deepseek_user_message to accept two verdict dicts. Rewrote strategy_b.py: claude_analyze (Stage 1a, Anthropic tool_use), gemini_analyze (Stage 1b, JSON schema), deepseek_judge (Stage 2, arbitrates between two verdicts), updated analyze_claim_sync_b. Fixed _retry bug where "not a rate limit" matched "rate" substring. Rewrote test_strategy_b.py and test_prompts_b.py for new interfaces. All 125 tests pass.
+
+Actions:
+* plan.md — updated Architecture, File Layout, Prompt Design, Cost, Adversarial sections for 3-model design
+* prompts_b.py — rewritten for 3-model design
+* strategy_b.py — rewritten for 3-model design; _retry bug fixed
+* tests/test_strategy_b.py — rewritten for new API
+* tests/test_prompts_b.py — rewritten for new API
+* implementation.md — appended session entry
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:30:00+05:30] Update instructions.md + requirements.txt for Strategy B
+
+User Prompt (verbatim, secrets redacted):
+you did not update the instructions and also requirements file does not exist in the code folder
+
+Agent Response Summary:
+Identified that instructions.md was outdated (only Strategy A, only anthropic key, 67 tests, no Strategy B commands) and requirements.txt was missing pytest. Rewrote instructions.md completely to cover both strategies, all 3 API keys, Strategy B run commands, updated evaluation section showing side-by-side comparison output, 125 test count and per-file breakdown, all new troubleshooting entries for Strategy B edge cases, and both strategy data flow diagrams. Added pytest>=7.0.0 to code/requirements.txt.
+
+Actions:
+* instructions.md — fully rewritten for 3-model design + all 3 API keys + 125 tests
+* code/requirements.txt — added pytest>=7.0.0
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T01:00:00+05:30] Unified pipeline + API key liveness checks
+
+User Prompt (verbatim, secrets redacted):
+instead of running strategies separately, we must run them as one pipeline so that all the 2strategies plus the judge run in one go, we must have a function to test apikey liveliness before running each strategy
+
+Agent Response Summary:
+Created liveness.py with check_anthropic/check_google/check_deepseek (1-token API calls, returns (ok, message)) plus run_liveness_checks and strategy_a/b_ready helpers. Rewrote main.py as a 5-phase unified pipeline: liveness checks → load data → run both strategies on sample_claims.csv → judge (evaluation comparison) picks winner → run winner on claims.csv → output.csv. No --strategy flag needed; graceful fallback to Strategy A if B keys fail. Added --sample (skip full run) and --skip-liveness flags. Created test_liveness.py with 25 tests including import-error paths, auth-error vs rate-limit distinction, selective checks, and strategy readiness logic. Fixed import-error tests to patch liveness.genai/OpenAI directly (not sys.modules) since packages are already imported at module level. All 150 tests pass.
+
+Actions:
+* liveness.py — new file (API key liveness checks)
+* main.py — rewritten (unified 5-phase pipeline)
+* tests/test_liveness.py — new file (25 tests)
+* instructions.md — sections 3, 4, 8 updated for unified pipeline
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-19T23:07:58Z] Liveness caching + rate-limit thundering-herd fix
+
+User Prompt (verbatim, secrets redacted):
+use cachiing, if liveliness test passed already and key not changed skip it, adjust the api calls to handle rate limitiing. Look at our logs below: [logs showing cascading RETRY messages during Strategy A run]
+
+Agent Response Summary:
+Added a disk-backed cache to liveness.py (SHA-256 keyed, 1-hour TTL, stored at ~/.cache/hackerrank_orchestrate/liveness.json) so repeated pipeline runs skip the API ping if the key value hasn't changed. Fixed thundering-herd rate limiting by adding jitter to retry delays in both utils.py and strategy_b.py (formula: base * 2^attempt + uniform(0, base)), increasing max_retries from 3 to 5 and base_delay from 2.0s to 3.0s. Reduced CONCURRENCY from 5 to 3 in both pipeline.py and strategy_b.py to lower the burst rate. Added 14 new cache-focused unit tests; existing integration tests updated to patch the cache layer for determinism. 160 tests pass.
+
+Actions:
+* liveness.py — added _key_hash, _load_cache, _save_cache, _is_cache_valid, _update_cache; updated run_liveness_checks to check/update cache
+* utils.py — added import random; jitter in retry_with_backoff; max_retries 3→5, base_delay 2.0→3.0
+* pipeline.py — CONCURRENCY 5→3
+* strategy_b.py — import random; jitter in _retry; CONCURRENCY 5→3; max_retries 3→5, base_delay 2.0→3.0
+* code/tests/test_liveness.py — 14 new cache tests; fixed 3 empty-key tests; patched _is_cache_valid in existing integration tests
+* instructions.md — updated rate-limit troubleshooting section and concurrency values in architecture diagrams
+* implementation.md — appended entry
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:00:00+05:30] Claim cache, sample_output.csv, evaluation report, cache tests
+
+User Prompt (verbatim, secrets redacted):
+Implement four fixes: (1) claim_cache.py per-claim result cache, (2) integrate cache into pipeline.py and strategy_b.py, (3) save sample_output.csv in main.py, (4) create evaluation_report.md and test_claim_cache.py.
+
+Agent Response Summary:
+Created claim_cache.py with SHA-256-keyed JSON cache at ~/.cache/hackerrank_orchestrate/claims.json. Added cache check/write to analyze_claim_sync (pipeline.py) and analyze_claim_sync_b (strategy_b.py). Updated main.py Phase 3 to save _run_strategy return values and write sample_output.csv after winner selection; updated --sample mode and final summary prints. Created evaluation/evaluation_report.md with full operational analysis. Created tests/test_claim_cache.py with 14 unit tests. Added tests/conftest.py autouse fixture to prevent cache bleed between tests. All 174 tests pass.
+
+Actions:
+* created code/claim_cache.py
+* edited code/pipeline.py (import + cache check at start, cache write at end of analyze_claim_sync)
+* edited code/strategy_b.py (import + cache check at start, cache write at end of analyze_claim_sync_b)
+* edited code/main.py (save sample_results_a/b, write sample_output.csv, update prints)
+* created code/evaluation/evaluation_report.md
+* created code/tests/test_claim_cache.py
+* created code/tests/conftest.py
+* appended to implementation.md
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20] sample_output.csv fix + claim caching + operational analysis
+
+User Prompt (verbatim, secrets redacted):
+re evaluate the problem_statement and handling of the tests. Despite Deepseek providing arbitrage, it does not product the sample_output.csv which must be the final results after the evaluations, the other files a and b are left for reference while the main file is considered.
+For already evaluated claims by a modal, do not repeat the query, cache the results.
+The operational analysis is missing in the evaluation folder as well
+
+Agent Response Summary:
+Re-read the problem statement and identified three gaps. (1) The pipeline never wrote sample_output.csv — only sample_output_a.csv and sample_output_b.csv were produced; fixed by saving _run_strategy return values in main.py and writing sample_output.csv (the winner's sample predictions) immediately after Phase 4 determines the winner. (2) No per-claim caching existed — created claim_cache.py with SHA-256-keyed JSON cache at ~/.cache/hackerrank_orchestrate/claims.json, integrated into both pipeline.py and strategy_b.py so re-runs skip already-evaluated claims. (3) evaluation/evaluation_report.md was missing — created it with full operational analysis covering model calls, token estimates, cost breakdown, runtime, rate limits, and caching layers. 174 tests pass.
+
+Actions:
+* claim_cache.py — new: get_cached_claim, set_cached_claim, cache_size
+* pipeline.py — cache check + write in analyze_claim_sync
+* strategy_b.py — cache check + write in analyze_claim_sync_b
+* main.py — save _run_strategy return values; write sample_output.csv after winner determined
+* evaluation/evaluation_report.md — new: full operational analysis
+* tests/test_claim_cache.py — new: 14 tests
+* tests/conftest.py — new: autouse fixture to patch cache I/O in all tests
+* instructions.md — updated test count, submission checklist, architecture reference
+* implementation.md — appended entry
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:00:00+05:30] Implement Batching and Prompt Caching
+
+User Prompt (verbatim, secrets redacted):
+implement the Batching and Prompt caching
+
+Agent Response Summary:
+Added `run_pipeline_batch()` to pipeline.py using Anthropic's Batch API (50% cost reduction) with polling and cache-first logic. Added `_get_system_cached()` / `_get_tools_cached()` helpers that attach `cache_control: ephemeral` to system prompt and tool definition on all Claude calls (pipeline.py and strategy_b.py). Added `--batch` flag to main.py that routes Phase 5 through the batch pipeline when Strategy A wins. Created 19 unit tests in test_batch_pipeline.py. All 203 tests pass. Updated evaluation_report.md and implementation.md.
+
+Actions:
+* code/pipeline.py — added run_pipeline_batch(), _get_system_cached(), _get_tools_cached(), _safe_fallback_raw(), BATCH_POLL_INTERVAL, BATCH_MAX_WAIT, import time
+* code/strategy_b.py — claude_analyze() updated to use list-form system + tool with cache_control
+* code/main.py — added --batch flag; _run_strategy() routes to run_pipeline_batch when applicable; Phase 5 computes use_batch
+* code/evaluation/evaluation_report.md — §7 updated: batching and prompt caching now listed as implemented
+* code/tests/test_batch_pipeline.py — new file, 19 tests
+* implementation.md — appended entry for this change
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:00:00+05:30] Fix AVIF image type crash
+
+User Prompt (verbatim, secrets redacted):
+fix the imagetype issue in the main function:: [traceback showing BadRequestError 400 image/jpeg not supported]
+
+Agent Response Summary:
+Inspected magic bytes of all test images; found 8 files named .jpg but containing AVIF data (ftypavif header). Anthropic's API does not accept AVIF. Extended _detect_media_type() to recognise AVIF/HEIC/HEIF via the ISO ftyp box at offset 4. Added _convert_to_jpeg_b64() that uses Pillow to convert unsupported formats to JPEG; load_images_as_b64 now calls it when detected type is not in _ANTHROPIC_SUPPORTED, falling back to skipping the image if Pillow is absent. Fixed a Python <3.12 syntax error (backslash in f-string). Added Pillow>=10.0.0 to requirements.txt. All 23 utils tests pass.
+
+Actions:
+* code/utils.py — added _ANTHROPIC_SUPPORTED set, _convert_to_jpeg_b64(), AVIF/HEIC detection in _detect_media_type(), conversion logic in load_images_as_b64()
+* code/requirements.txt — added Pillow>=10.0.0
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T00:00:00+05:30] Full run redesign — per-claim arbitration
+
+User Prompt (verbatim, secrets redacted):
+the main process is a mirror of what we did in test, we need both strategies but running on main data, just like sample does on sample data / no, this is wrong, sample data must not affect live data or be used in any way. Lets plan out the judge criteria for live before coding / this is the way, Per-claim arbitration: For each claim, if A and B agree → use either; if they disagree → use a third model (DeepSeek?) to arbitrate. Then write the results into the final output, we must have each modal's response in a separate file for reference, since we are caching, the claude calls will not be called again because they were called in strategy A / yes it does
+
+Agent Response Summary:
+Redesigned the full run to mirror --sample but on claims.csv with per-claim arbitration instead of accuracy scoring. Created arbitration.py with arbitrate_results() that passes through agreements and fires DeepSeek only on claim_status mismatches. Rewrote main.py into two clean functions: run_full() (claims.csv + arbitration) and run_sample() (sample_claims.csv + accuracy judge). Each strategy writes its own reference file (output_a.csv, output_b.csv, output.csv). 13 new tests all pass; full suite 216/216.
+
+Actions:
+* code/arbitration.py — new module
+* code/main.py — rewritten with run_full() and run_sample()
+* code/tests/test_arbitration.py — new, 13 tests
+* implementation.md — appended entry
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T01:10:36+0000] Generate code/README.md
+
+User Prompt (verbatim, secrets redacted):
+generate the final readme and save it into the code folder, it must have the plan, instructions and my implementation journal
+
+Agent Response Summary:
+Read plan.md, implementation.md, and instructions.md to assemble current-state content. Wrote code/README.md (11 sections, ~350 lines) covering: system overview, two-strategy design with arbitration, architecture diagram and caching layers, file layout, setup, running commands (full run / sample / batch / skip-liveness), sample eval, unit tests (216), submission checklist with column verification and zip command, troubleshooting (8 common errors), and the full implementation journal. All content reflects current architecture — full run / sample run split, per-claim arbitration, AVIF conversion, and corrected test count.
+
+Actions:
+* Created code/README.md
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
+
+## [2026-06-20T IST] Mock interview prep artifact created
+
+User Prompt (verbatim, secrets redacted):
+lets create a mock prep on my submission::
+You'll be asked about your approach, decisions, trade-offs, and how you used AI
+
+Agent Response Summary:
+Created a 17-question mock interview prep artifact covering six topics: Architecture (3), Technical Decisions (4), AI Usage (3), Trade-offs (3), Adversarial Inputs (2), and Evaluation & Gaps (2). Each Q-A pair includes a "key insight" callout with the sharpest, most memorable answer line. Five questions flagged as "hard" (darker visual treatment) — the ones most likely to catch the participant off guard: why DeepSeek vs. third Claude, what YOU decided vs. AI, worst failure mode, image-level injection, and most significant gap. Published as an interactive HTML artifact with a terminal-prompt design aesthetic.
+
+Actions:
+* mock-prep.html created in scratchpad
+* Artifact published to claude.ai
+
+Context:
+tool=claude-sonnet-4-6
+branch=main
+repo_root=/Users/user/Documents/axoblade/hackerrank-orchestrate-june26
+worktree=main
+parent_agent=none
